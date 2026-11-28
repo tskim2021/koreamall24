@@ -71,7 +71,7 @@ export default function AdminDashboard() {
 
   const { data: ordersData } = trpc.admin.orders.useQuery({ page: 1, limit: 100 });
   const { data: productsData, refetch: refetchProducts } = trpc.admin.products.list.useQuery({ page: 1, limit: 100 });
-  const { data: usersData } = trpc.admin.users.useQuery({ page: 1, limit: 100 });
+  const { data: usersData } = trpc.admin.users.useQuery({ page: 1, limit: 500 });
   const utils = trpc.useUtils();
 
   const orders = (ordersData as any)?.orders || ordersData || [];
