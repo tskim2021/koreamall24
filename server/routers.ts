@@ -425,12 +425,142 @@ export const appRouter = router({
         return {
           success: true,
           message: "ログインしました。",
+          // Native apps persist this token and send it as Authorization: Bearer.
+          // The browser continues to use the HttpOnly session cookie above.
+          sessionToken,
           user: user ? {
             id: user.id,
             name: user.name,
             email: user.email,
           } : null,
         };
+      }),
+  }),
+
+  // Native push registration and administrator-targeted push delivery.
+  push: router({
+    registerDevice: publicProcedure
+      .input(z.object({
+        token: z.string().min(10).max(255),
+        platform: z.enum(["ios", "android", "web"]).default("ios"),
+        deviceId: z.string().max(255).optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        const database = await getDb();
+        if (!database) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+        const { pushDevices } = await import("../drizzle/schema");
+        const existing = await database.select({ id: pushDevices.id })
+          .from(pushDevices)
+          .where(eq(pushDevices.token, input.token))
+          .limit(1);
+        const values = {
+          userId: ctx.user?.id ?? null,
+          token: input.token,
+          platform: input.platform,
+          deviceId: input.deviceId ?? null,
+          isActive: true,
+          lastSeenAt: new Date(),
+        } as const;
+        if (existing[0]) {
+          await database.update(pushDevices).set(values).where(eq(pushDevices.id, existing[0].id));
+        } else {
+          await database.insert(pushDevices).values(values);
+        }
+        return { success: true };
+      }),
+
+    attachDevice: protectedProcedure
+      .input(z.object({ token: z.string().min(10).max(255), deviceId: z.string().max(255).optional() }))
+      .mutation(async ({ ctx, input }) => {
+        const database = await getDb();
+        if (!database) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+        const { pushDevices } = await import("../drizzle/schema");
+        await database.update(pushDevices).set({
+          userId: ctx.user.id,
+          deviceId: input.deviceId ?? null,
+          isActive: true,
+          lastSeenAt: new Date(),
+        }).where(eq(pushDevices.token, input.token));
+        return { success: true };
+      }),
+
+    adminSend: protectedProcedure
+      .input(z.object({
+        userIds: z.array(z.number().int().positive()).min(1).max(500),
+        title: z.string().trim().min(1).max(200),
+        message: z.string().trim().min(1).max(2000),
+        link: z.string().trim().max(500).optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN" });
+        const database = await getDb();
+        if (!database) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+        const { pushDevices, userNotifications, registeredUsers, users } = await import("../drizzle/schema");
+        const requestedUserIds = Array.from(new Set(input.userIds));
+        // The admin customer list uses registered_users.id, while sessions and
+        // notification/device rows use users.id. Resolve that boundary by email.
+        const registered = await database.select({ id: registeredUsers.id, email: registeredUsers.email })
+          .from(registeredUsers)
+          .where(inArray(registeredUsers.id, requestedUserIds));
+        const emails = registered.map(row => row.email).filter((email): email is string => Boolean(email));
+        const coreUsers = emails.length > 0
+          ? await database.select({ id: users.id }).from(users).where(inArray(users.email, emails))
+          : [];
+        const userIds = Array.from(new Set(coreUsers.map(user => user.id)));
+        if (userIds.length === 0) {
+          throw new TRPCError({ code: "NOT_FOUND", message: "선택한 사용자에 연결된 계정을 찾을 수 없습니다." });
+        }
+
+        // Always persist the in-app notification, even if a device is offline.
+        await database.insert(userNotifications).values(userIds.map(userId => ({
+          userId,
+          type: "admin" as const,
+          title: input.title,
+          message: input.message,
+          link: input.link || null,
+        })));
+
+        const devices = await database.select({ token: pushDevices.token })
+          .from(pushDevices)
+          .where(and(
+            inArray(pushDevices.userId, userIds),
+            eq(pushDevices.isActive, true),
+          ));
+        const tokens = Array.from(new Set(devices.map(device => device.token)));
+        if (tokens.length === 0) {
+          return { success: true, userCount: userIds.length, deviceCount: 0, pushSent: 0, pushError: null };
+        }
+
+        try {
+          const { sendExpoPushNotifications } = await import("./pushService");
+          const result = await sendExpoPushNotifications(tokens.map(token => ({
+            to: token,
+            title: input.title,
+            body: input.message,
+            data: input.link ? { link: input.link } : undefined,
+          })));
+          if (result.invalidTokens.length > 0) {
+            await database.update(pushDevices)
+              .set({ isActive: false })
+              .where(inArray(pushDevices.token, result.invalidTokens));
+          }
+          return {
+            success: true,
+            userCount: userIds.length,
+            deviceCount: tokens.length,
+            pushSent: result.sent,
+            pushError: null,
+          };
+        } catch (error) {
+          console.error("[Push] Expo delivery failed:", error);
+          return {
+            success: true,
+            userCount: userIds.length,
+            deviceCount: tokens.length,
+            pushSent: 0,
+            pushError: "푸시 서버 전송에 실패했습니다. 앱 내 알림은 저장되었습니다.",
+          };
+        }
       }),
   }),
 

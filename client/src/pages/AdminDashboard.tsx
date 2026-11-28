@@ -5,13 +5,14 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { LayoutDashboard, Package, ShoppingCart, Settings, BarChart3, Plus, Edit2, Trash2, X } from "lucide-react";
+import { LayoutDashboard, Package, ShoppingCart, Settings, BarChart3, Plus, Edit2, Trash2, X, Bell } from "lucide-react";
 import { toast } from "sonner";
 import ImageUploader from "@/components/ImageUploader";
 import AdminOrdersTab from "@/components/AdminOrdersTab";
 import AdminCategoriesTab from "@/components/AdminCategoriesTab";
 import AdminBannersTab from "@/components/AdminBannersTab";
 import AdminAnnouncementsTab from "@/components/AdminAnnouncementsTab";
+import AdminPushPanel from "@/components/AdminPushPanel";
 
 import { formatPrice } from "@/../../shared/utils/formatPrice";
 
@@ -181,6 +182,7 @@ export default function AdminDashboard() {
     { id: "banners", label: "배너 관리", icon: BarChart3 },
     { id: "products", label: "상품 관리", icon: Package },
     { id: "orders", label: "주문 관리", icon: ShoppingCart },
+    { id: "push", label: "プッシュ通知", icon: Bell },
     { id: "analytics", label: "分析", icon: BarChart3 },
     { id: "settings", label: "설정", icon: Settings },
   ];
@@ -795,6 +797,10 @@ export default function AdminDashboard() {
               <h2 className="text-3xl font-bold">注文管理</h2>
               <AdminOrdersTab />
             </div>
+          )}
+
+          {activeTab === "push" && (
+            <AdminPushPanel users={users as any} />
           )}
 
           {/* 分析 */}

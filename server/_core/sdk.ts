@@ -259,7 +259,11 @@ class SDKServer {
   async authenticateRequest(req: Request): Promise<User> {
     // Regular authentication flow
     const cookies = this.parseCookies(req.headers.cookie);
-    const sessionCookie = cookies.get(COOKIE_NAME);
+    // Native clients cannot rely on a browser cookie jar. Accept the same
+    // signed session token through Authorization: Bearer as well.
+    const authorization = req.headers.authorization ?? "";
+    const bearerToken = authorization.startsWith("Bearer ") ? authorization.slice(7).trim() : undefined;
+    const sessionCookie = cookies.get(COOKIE_NAME) ?? bearerToken;
     const session = await this.verifySession(sessionCookie);
 
     if (!session) {

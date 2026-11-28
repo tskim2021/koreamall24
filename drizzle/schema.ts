@@ -1478,6 +1478,27 @@ export const userNotificationPreferences = mysqlTable("user_notification_prefere
 export type UserNotificationPreference = typeof userNotificationPreferences.$inferSelect;
 export type InsertUserNotificationPreference = typeof userNotificationPreferences.$inferInsert;
 
+// ─── Native push devices (Expo push token registry) ─────────────────────────
+// A user can have multiple devices. Tokens are globally unique and can be
+// re-attached after a native login on another account.
+export const pushDevices = mysqlTable("push_devices", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id"),
+  token: varchar("token", { length: 255 }).notNull().unique(),
+  platform: mysqlEnum("platform", ["ios", "android", "web"]).default("ios").notNull(),
+  deviceId: varchar("device_id", { length: 255 }),
+  isActive: boolean("is_active").default(true).notNull(),
+  lastSeenAt: timestamp("last_seen_at").defaultNow().notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().onUpdateNow().notNull(),
+}, (table) => ({
+  userIdIdx: index("pd_user_id_idx").on(table.userId),
+  activeIdx: index("pd_active_idx").on(table.isActive),
+  platformIdx: index("pd_platform_idx").on(table.platform),
+}));
+export type PushDevice = typeof pushDevices.$inferSelect;
+export type InsertPushDevice = typeof pushDevices.$inferInsert;
+
 // ─── Shipment Tracking Cache (배송추적 DB 캐시) ──────────────────────────────
 // 일본우편 실시간 스크래핑 결과를 DB에 캐싱하여 빠른 조회 + 야간 자동 동기화
 export const shipmentTrackingCache = mysqlTable("shipment_tracking_cache", {
