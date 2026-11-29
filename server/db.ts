@@ -416,6 +416,10 @@ export async function deleteBanner(id: number): Promise<void> {
 }
 
 // ============ Product Image Merge Utility ============
+const PUBLIC_IMAGE_ORIGIN = 'https://koreamall24.com';
+const toPublicImageUrl = (url: string | null | undefined): string | null | undefined =>
+  url && url.startsWith('/') ? `${PUBLIC_IMAGE_ORIGIN}${url}` : url;
+
 /**
  * Merge thumbnail images from product_image_order into product list.
  * This is the single source of truth for product images.
@@ -457,9 +461,9 @@ export async function mergeProductThumbnails(productList: Product[]): Promise<Pr
       const thumbData = thumbnailMap[p.id];
       return {
         ...p,
-        imageUrl: p.imageUrl || thumbData?.imageUrl || null,
-        imageUrlMedium: (p as any).imageUrlMedium || thumbData?.imageUrlMedium || null,
-        imageUrlThumb: (p as any).imageUrlThumb || thumbData?.imageUrlThumb || null,
+        imageUrl: toPublicImageUrl(p.imageUrl || thumbData?.imageUrl || null),
+        imageUrlMedium: toPublicImageUrl((p as any).imageUrlMedium || thumbData?.imageUrlMedium || null),
+        imageUrlThumb: toPublicImageUrl((p as any).imageUrlThumb || thumbData?.imageUrlThumb || null),
         blurDataUrl: (p as any).blurDataUrl || thumbData?.blurDataUrl || null,
       };
     });
