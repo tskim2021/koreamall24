@@ -151,7 +151,7 @@ Disallow: /mypage/
 Disallow: /checkout/
 Disallow: /cart
 
-Sitemap: https://cocokusuri.com/sitemap.xml`;
+Sitemap: https://koreamall24.com/sitemap.xml`;
 
 export default function SearchConsole() {
  const { data: siteSettings, isLoading, refetch } = trpc.admin.siteSettings.getAll.useQuery();
@@ -298,12 +298,12 @@ export default function SearchConsole() {
  <div className="flex items-center gap-2 text-xs text-muted-foreground bg-muted rounded p-2 font-mono">
  <span className="text-gray-500">URL:</span>
  <a
- href="https://cocokusuri.com/sitemap.xml"
+ href="https://koreamall24.com/sitemap.xml"
  target="_blank"
  rel="noopener noreferrer"
  className="text-primary hover:underline flex items-center gap-1"
  >
- https://cocokusuri.com/sitemap.xml
+ https://koreamall24.com/sitemap.xml
  <ExternalLink className="w-3 h-3"/>
  </a>
  </div>
@@ -317,7 +317,7 @@ export default function SearchConsole() {
  <Input
  id="sitemap-url"
  className="text-xs h-8"
- placeholder="예: https://cocokusuri.com/sitemap.xml"
+ placeholder="예: https://koreamall24.com/sitemap.xml"
  value={sitemapUrl}
  onChange={(e) => setSitemapUrl(e.target.value)}
  />
@@ -358,12 +358,12 @@ export default function SearchConsole() {
  <CardDescription className="text-xs">
  검색엔진 크롤러의 접근 범위를 제어합니다. 저장 즉시{""}
  <a
- href="https://cocokusuri.com/robots.txt"
+ href="https://koreamall24.com/robots.txt"
  target="_blank"
  rel="noopener noreferrer"
  className="text-primary hover:underline"
  >
- https://cocokusuri.com/robots.txt
+ https://koreamall24.com/robots.txt
  </a>
  에 반영됩니다.
  </CardDescription>

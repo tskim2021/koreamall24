@@ -1809,7 +1809,7 @@ export async function sendCustomEmailToCustomer(params: {
       emailFooter()
     );
     const result = await resend.emails.send({
-      from: `${SHOP_NAME} <noreply@cocokusuri.com>`,
+      from: `${SHOP_NAME} <noreply@koreamall24.com>`,
       to: [to],
       subject: `【${SHOP_NAME}】${subject}`,
       html: emailHtml,
@@ -1858,7 +1858,7 @@ export async function sendWelcomeEmail(params: {
       emailFooter()
     );
     const result = await resend.emails.send({
-      from: `${SHOP_NAME} <noreply@cocokusuri.com>`,
+      from: `${SHOP_NAME} <noreply@koreamall24.com>`,
       to: [to],
       subject: `【${SHOP_NAME}】ご登録ありがとうございます！`,
       html: emailHtml,
@@ -1899,7 +1899,7 @@ export async function sendPasswordChangedEmail(params: {
       emailFooter()
     );
     const result = await resend.emails.send({
-      from: `${SHOP_NAME} <noreply@cocokusuri.com>`,
+      from: `${SHOP_NAME} <noreply@koreamall24.com>`,
       to: [to],
       subject: `【${SHOP_NAME}】パスワードが変更されました`,
       html: emailHtml,
@@ -1962,7 +1962,7 @@ export async function sendRefundEmail(params: {
       emailFooter()
     );
     const result = await resend.emails.send({
-      from: `${SHOP_NAME} <noreply@cocokusuri.com>`,
+      from: `${SHOP_NAME} <noreply@koreamall24.com>`,
       to: [to],
       subject: `【${SHOP_NAME}】${title}（注文番号: #${orderId}）`,
       html: emailHtml,
@@ -2005,7 +2005,7 @@ export async function sendProductQAAnswerEmail(params: {
       emailFooter()
     );
     const result = await resend.emails.send({
-      from: `${SHOP_NAME} <noreply@cocokusuri.com>`,
+      from: `${SHOP_NAME} <noreply@koreamall24.com>`,
       to: [to],
       subject: `【${SHOP_NAME}】商品Q&Aへの回答が届きました`,
       html: emailHtml,
@@ -2047,7 +2047,7 @@ export async function sendReviewStatusEmail(params: {
       emailFooter()
     );
     const result = await resend.emails.send({
-      from: `${SHOP_NAME} <noreply@cocokusuri.com>`,
+      from: `${SHOP_NAME} <noreply@koreamall24.com>`,
       to: [to],
       subject: `【${SHOP_NAME}】${title}`,
       html: emailHtml,
@@ -2095,7 +2095,7 @@ export async function sendCouponIssuedEmail(params: {
       emailFooter()
     );
     const result = await resend.emails.send({
-      from: `${SHOP_NAME} <noreply@cocokusuri.com>`,
+      from: `${SHOP_NAME} <noreply@koreamall24.com>`,
       to: [to],
       subject: `【${SHOP_NAME}】クーポンが発行されました（${discountText}）`,
       html: emailHtml,
@@ -2144,7 +2144,7 @@ export async function sendEventStartEmail(params: {
       emailFooter()
     );
     const result = await resend.emails.send({
-      from: `${SHOP_NAME} <noreply@cocokusuri.com>`,
+      from: `${SHOP_NAME} <noreply@koreamall24.com>`,
       to: [to],
       subject: `【${SHOP_NAME}】🎉 イベント開催のお知らせ: ${eventTitle}`,
       html: emailHtml,
@@ -2186,7 +2186,7 @@ export async function sendRestockAlertEmail(params: {
       emailFooter()
     );
     const result = await resend.emails.send({
-      from: `${SHOP_NAME} <noreply@cocokusuri.com>`,
+      from: `${SHOP_NAME} <noreply@koreamall24.com>`,
       to: [to],
       subject: `【${SHOP_NAME}】入荷のお知らせ: ${productName}`,
       html: emailHtml,
@@ -2226,7 +2226,7 @@ export async function sendProfileUpdatedEmail(params: {
       </td></tr>` + emailFooter()
     );
     const result = await resend.emails.send({
-      from: `${SHOP_NAME} <noreply@cocokusuri.com>`,
+      from: `${SHOP_NAME} <noreply@koreamall24.com>`,
       to: [to],
       subject: `【${SHOP_NAME}】会員情報更新のお知らせ`,
       html: emailHtml,
@@ -2268,7 +2268,7 @@ export async function sendCouponExpiryReminderEmail(params: {
       </td></tr>` + emailFooter()
     );
     const result = await resend.emails.send({
-      from: `${SHOP_NAME} <noreply@cocokusuri.com>`,
+      from: `${SHOP_NAME} <noreply@koreamall24.com>`,
       to: [to],
       subject: `【${SHOP_NAME}】クーポン有効期限のお知らせ（${expiryStr}まで）`,
       html: emailHtml,
@@ -2308,7 +2308,7 @@ export async function sendBirthdayCouponEmail(params: {
       </td></tr>` + emailFooter()
     );
     const result = await resend.emails.send({
-      from: `${SHOP_NAME} <noreply@cocokusuri.com>`,
+      from: `${SHOP_NAME} <noreply@koreamall24.com>`,
       to: [to],
       subject: `【${SHOP_NAME}】🎂 お誕生日おめでとうございます！特別クーポンをプレゼント`,
       html: emailHtml,
@@ -2347,7 +2347,7 @@ export async function sendPointsEarnedEmail(params: {
       </td></tr>` + emailFooter()
     );
     const result = await resend.emails.send({
-      from: `${SHOP_NAME} <noreply@cocokusuri.com>`,
+      from: `${SHOP_NAME} <noreply@koreamall24.com>`,
       to: [to],
       subject: `【${SHOP_NAME}】${earnedPoints.toLocaleString()}ポイントが付与されました`,
       html: emailHtml,
@@ -2388,7 +2388,7 @@ export async function sendEventEndingSoonEmail(params: {
       </td></tr>` + emailFooter()
     );
     const result = await resend.emails.send({
-      from: `${SHOP_NAME} <noreply@cocokusuri.com>`,
+      from: `${SHOP_NAME} <noreply@koreamall24.com>`,
       to: [to],
       subject: `【${SHOP_NAME}】⏰ 「${eventTitle}」終了まであとわずか！`,
       html: emailHtml,
@@ -2430,7 +2430,7 @@ export async function sendPriceDropEmail(params: {
       </td></tr>` + emailFooter()
     );
     const result = await resend.emails.send({
-      from: `${SHOP_NAME} <noreply@cocokusuri.com>`,
+      from: `${SHOP_NAME} <noreply@koreamall24.com>`,
       to: [to],
       subject: `【${SHOP_NAME}】💰 「${productName}」が${discountRate}%値下がりしました！`,
       html: emailHtml,
@@ -2472,7 +2472,7 @@ export async function sendNewOrderAdminNotification(params: {
       </td></tr>` + emailFooter()
     );
     const result = await resend.emails.send({
-      from: `${SHOP_NAME} <noreply@cocokusuri.com>`,
+      from: `${SHOP_NAME} <noreply@koreamall24.com>`,
       to: [to],
       subject: `【管理者通知】新しい注文 #${orderNumber}`,
       html: emailHtml,
@@ -2510,7 +2510,7 @@ export async function sendReviewPointsEmail(params: {
       </td></tr>` + emailFooter()
     );
     const result = await resend.emails.send({
-      from: `${SHOP_NAME} <noreply@cocokusuri.com>`,
+      from: `${SHOP_NAME} <noreply@koreamall24.com>`,
       to: [to],
       subject: `【${SHOP_NAME}】レビュー投稿ポイント ${earnedPoints.toLocaleString()}pt 付与のお知らせ`,
       html: emailHtml,
@@ -2554,7 +2554,7 @@ export async function sendSuspiciousLoginEmail(params: {
       </td></tr>` + emailFooter()
     );
     const result = await resend.emails.send({
-      from: `${SHOP_NAME} <noreply@cocokusuri.com>`,
+      from: `${SHOP_NAME} <noreply@koreamall24.com>`,
       to: [to],
       subject: `【${SHOP_NAME}】⚠️ セキュリティアラート: 不審なログインを検知しました`,
       html: emailHtml,
@@ -2588,7 +2588,7 @@ export async function sendAccountDeletionEmail(params: {
       </td></tr>` + emailFooter()
     );
     const result = await resend.emails.send({
-      from: `${SHOP_NAME} <noreply@cocokusuri.com>`,
+      from: `${SHOP_NAME} <noreply@koreamall24.com>`,
       to: [to],
       subject: `【${SHOP_NAME}】退会処理完了のお知らせ`,
       html: emailHtml,
@@ -2628,7 +2628,7 @@ export async function sendEventWinnerEmail(params: {
       </td></tr>` + emailFooter()
     );
     const result = await resend.emails.send({
-      from: `${SHOP_NAME} <noreply@cocokusuri.com>`,
+      from: `${SHOP_NAME} <noreply@koreamall24.com>`,
       to: [to],
       subject: `【${SHOP_NAME}】🎉 おめでとうございます！「${eventTitle}」に当選しました！`,
       html: emailHtml,
@@ -2670,7 +2670,7 @@ export async function sendNewProductNewsletterEmail(params: {
       </td></tr>` + emailFooter()
     );
     const result = await resend.emails.send({
-      from: `${SHOP_NAME} <noreply@cocokusuri.com>`,
+      from: `${SHOP_NAME} <noreply@koreamall24.com>`,
       to: [to],
       subject: `【${SHOP_NAME}】✨ 新商品のご案内`,
       html: emailHtml,
@@ -2706,7 +2706,7 @@ export async function sendPointsDeductedEmail(params: {
       </td></tr>` + emailFooter()
     );
     const result = await resend.emails.send({
-      from: `${SHOP_NAME} <noreply@cocokusuri.com>`,
+      from: `${SHOP_NAME} <noreply@koreamall24.com>`,
       to: [to],
       subject: `【${SHOP_NAME}】${deductedPoints.toLocaleString()}ポイントが使用されました`,
       html: emailHtml,
@@ -2746,7 +2746,7 @@ export async function sendFirstPurchaseCouponEmail(params: {
       </td></tr>` + emailFooter()
     );
     const result = await resend.emails.send({
-      from: `${SHOP_NAME} <noreply@cocokusuri.com>`,
+      from: `${SHOP_NAME} <noreply@koreamall24.com>`,
       to: [to],
       subject: `【${SHOP_NAME}】🎁 初回ご購入ありがとうございます！次回使えるクーポンをプレゼント`,
       html: emailHtml,
@@ -2789,7 +2789,7 @@ export async function sendWinBackCouponEmail(params: {
       </td></tr>` + emailFooter()
     );
     const result = await resend.emails.send({
-      from: `${SHOP_NAME} <noreply@cocokusuri.com>`,
+      from: `${SHOP_NAME} <noreply@koreamall24.com>`,
       to: [to],
       subject: `【${SHOP_NAME}】お久しぶりです！特別クーポンをご用意しました`,
       html: emailHtml,
@@ -2841,7 +2841,7 @@ export async function sendShipmentDelayNotificationEmail(params: {
       </td></tr>` + emailFooter()
     );
     const result = await resend.emails.send({
-      from: `${SHOP_NAME} <noreply@cocokusuri.com>`,
+      from: `${SHOP_NAME} <noreply@koreamall24.com>`,
       to: [to],
       subject: `【${SHOP_NAME}】発送遅延のお知らせ - ご注文番号: ${orderNumber}`,
       html: emailHtml,
@@ -2955,7 +2955,7 @@ export async function sendCustomsInquiryEmail(params: {
     );
 
     const result = await resend.emails.send({
-      from: `${SHOP_NAME} <noreply@cocokusuri.com>`,
+      from: `${SHOP_NAME} <noreply@koreamall24.com>`,
       to,
       subject: `【重要】税関照会のお知らせ - ご注文番号 ${orderNumber}`,
       html: emailHtml,

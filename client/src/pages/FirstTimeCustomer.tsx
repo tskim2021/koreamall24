@@ -64,7 +64,7 @@ export default function FirstTimeCustomer() {
             はじめてのお客様へ
           </Badge>
           <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            ようこそ、<span className="text-primary">CoCo Kusuri</span> へ！
+            ようこそ、<span className="text-primary">koreamall24</span> へ！
           </h1>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto mb-8">
             会員登録するだけで、たくさんの特典が受けられます。<br />

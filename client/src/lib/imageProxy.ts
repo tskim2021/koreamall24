@@ -1,7 +1,7 @@
 /**
  * Convert external image URLs to server proxy URL only when necessary.
  * - Local paths (/images/...) → returned as-is
- * - Own CDN/S3 URLs (cloudfront.net, amazonaws.com, manus.space, cocokusuri.com) → direct load (fast)
+ * - Own CDN/S3 URLs (cloudfront.net, amazonaws.com, manus.space, koreamall24.com) → direct load (fast)
  * - Other external HTTP(S) URLs → proxied via server to avoid hotlink blocking + WebP conversion
  */
 
@@ -11,7 +11,7 @@ const DIRECT_DOMAINS = [
   'amazonaws.com',
   's3.ap-northeast',
   'manus.space',
-  'cocokusuri.com',
+  'koreamall24.com',
   'localhost',
   '127.0.0.1',
 ];

@@ -520,21 +520,24 @@ export const appRouter = router({
           link: input.link || null,
         })));
 
-        const devices = await database.select({ token: pushDevices.token })
+        const devices = await database.select({ token: pushDevices.token, platform: pushDevices.platform })
           .from(pushDevices)
           .where(and(
             inArray(pushDevices.userId, userIds),
             eq(pushDevices.isActive, true),
           ));
-        const tokens = Array.from(new Set(devices.map(device => device.token)));
-        if (tokens.length === 0) {
+        const uniqueDevices = Array.from(
+          new Map(devices.map(device => [`${device.platform}:${device.token}`, device])).values(),
+        );
+        if (uniqueDevices.length === 0) {
           return { success: true, userCount: userIds.length, deviceCount: 0, pushSent: 0, pushError: null };
         }
 
         try {
-          const { sendExpoPushNotifications } = await import("./pushService");
-          const result = await sendExpoPushNotifications(tokens.map(token => ({
-            to: token,
+          const { sendNativePushNotifications } = await import("./pushService");
+          const result = await sendNativePushNotifications(uniqueDevices.map(device => ({
+            to: device.token,
+            platform: device.platform,
             title: input.title,
             body: input.message,
             data: input.link ? { link: input.link } : undefined,
@@ -547,16 +550,16 @@ export const appRouter = router({
           return {
             success: true,
             userCount: userIds.length,
-            deviceCount: tokens.length,
+            deviceCount: uniqueDevices.length,
             pushSent: result.sent,
-            pushError: null,
+            pushError: result.errors.length > 0 ? result.errors.join("; ") : null,
           };
         } catch (error) {
-          console.error("[Push] Expo delivery failed:", error);
+          console.error("[Push] Native delivery failed:", error);
           return {
             success: true,
             userCount: userIds.length,
-            deviceCount: tokens.length,
+            deviceCount: uniqueDevices.length,
             pushSent: 0,
             pushError: "푸시 서버 전송에 실패했습니다. 앱 내 알림은 저장되었습니다.",
           };

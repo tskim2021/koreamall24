@@ -228,14 +228,11 @@ Allow: /sale
 Allow: /new
 Allow: /bbs/
 
-Sitemap: https://koreamall24.com/sitemap.xml
-Sitemap: https://www.koreamall24.com/sitemap.xml`;
+Sitemap: https://koreamall24.com/sitemap.xml`;
       // DB 커스텀 값이 있어도 Sitemap 지시어는 항상 포함
       let content = customRobots?.value || defaultContent;
       const sitemapLine = 'Sitemap: https://koreamall24.com/sitemap.xml';
-      if (!content.includes(sitemapLine)) {
-        content = content.trimEnd() + '\n\n' + sitemapLine + '\nSitemap: https://www.koreamall24.com/sitemap.xml';
-      }
+      if (!content.includes(sitemapLine)) content = content.trimEnd() + '\n\n' + sitemapLine;
       res.set("Content-Type", "text/plain; charset=utf-8");
       res.set("Cache-Control", "public, max-age=3600");
       return res.send(content);

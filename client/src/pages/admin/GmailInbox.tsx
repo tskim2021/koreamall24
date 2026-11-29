@@ -55,7 +55,7 @@ function ConnectGmail({ onConnect }: { onConnect: () => void }) {
       <div className="text-center">
         <h2 className="text-xl font-semibold text-gray-900 mb-2">Gmail 연동이 필요합니다</h2>
         <p className="text-gray-500 text-sm max-w-sm">
-          support@cocokusuri.com 계정의 Gmail을 연동하면<br />
+          support@koreamall24.com 계정의 Gmail을 연동하면<br />
           관리자 대시보드에서 메일을 읽고 답장할 수 있습니다.
         </p>
       </div>
@@ -356,7 +356,7 @@ export default function GmailInbox() {
       <AdminLayout>
         <div className="mb-4">
           <h1 className="text-xl font-bold text-gray-900">Gmail 인박스</h1>
-          <p className="text-sm text-gray-500 mt-1">support@cocokusuri.com</p>
+          <p className="text-sm text-gray-500 mt-1">support@koreamall24.com</p>
         </div>
         <ConnectGmail onConnect={() => connectedQuery.refetch()} />
       </AdminLayout>
@@ -374,7 +374,7 @@ export default function GmailInbox() {
             <Mail className="w-5 h-5 text-red-500" />
             <div>
               <h1 className="text-base font-bold text-gray-900">Gmail 인박스</h1>
-              <p className="text-xs text-gray-400">support@cocokusuri.com</p>
+              <p className="text-xs text-gray-400">support@koreamall24.com</p>
             </div>
             {(unreadQuery.data?.count ?? 0) > 0 && (
               <Badge className="bg-red-500 text-white text-xs px-2">

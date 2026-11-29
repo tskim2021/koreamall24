@@ -75,7 +75,7 @@ const DEFAULT_HTML_TEMPLATE = `<!DOCTYPE html>
  </p>
  <!-- CTA 버튼 -->
  <div style="text-align:center;margin:32px 0;">
- <a href="https://cocokusuri.com"style="display:inline-block;background:#dc2626;color:white;padding:14px 32px;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px;">
+ <a href="https://koreamall24.com"style="display:inline-block;background:#dc2626;color:white;padding:14px 32px;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px;">
  쇼핑하러 가기
  </a>
  </div>
@@ -85,7 +85,7 @@ const DEFAULT_HTML_TEMPLATE = `<!DOCTYPE html>
  <tr>
  <td style="background:#1f2937;padding:24px 30px;text-align:center;">
  <p style="margin:0;color:#9ca3af;font-size:12px;line-height:1.7;">
- © 2025 ококくすり · <a href="https://cocokusuri.com/mypage/email-preferences"style="color:#f87171;text-decoration:none;">수신 거부</a>
+ © 2025 koreamall24 · <a href="https://koreamall24.com/mypage/email-preferences"style="color:#f87171;text-decoration:none;">수신 거부</a>
  </p>
  </td>
  </tr>
@@ -116,7 +116,7 @@ const DEFAULT_FORM: CampaignFormData = {
  subject:"",
  previewText:"",
  senderName:"ококくすり",
- senderEmail:"noreply@cocokusuri.com",
+ senderEmail:"noreply@koreamall24.com",
  targetSegment:"marketing",
  customEmails:"",
  contentType:"html",

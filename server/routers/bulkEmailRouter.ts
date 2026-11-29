@@ -268,7 +268,7 @@ export const bulkEmailRouter = router({
         subject: z.string().min(1).max(300),
         previewText: z.string().max(200).optional(),
         senderName: z.string().default("ококくすり"),
-        senderEmail: z.string().email().default("noreply@cocokusuri.com"),
+        senderEmail: z.string().email().default("noreply@koreamall24.com"),
         targetSegment: z.enum(["all", "marketing", "newsletter", "active", "inactive", "vip", "custom"]).default("marketing"),
         customEmails: z.string().optional(),
         contentType: z.enum(["html", "text"]).default("html"),

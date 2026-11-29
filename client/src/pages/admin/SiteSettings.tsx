@@ -481,7 +481,7 @@ export default function SiteSettings() {
  <div className="p-3">
  <p className="text-xs font-bold text-gray-900 line-clamp-2">{ogDefaultTitle ||"사이트 제목"}</p>
  <p className="text-xs text-gray-500 mt-0.5 line-clamp-2">{ogDefaultDescription ||"사이트 설명"}</p>
- <p className="text-xs text-blue-500 mt-1">cocokusuri.com</p>
+ <p className="text-xs text-blue-500 mt-1">koreamall24.com</p>
  </div>
  </div>
  )}

@@ -48,10 +48,10 @@ export function registerScheduledRoutes(app: any) {
                 'Content-Type': 'application/json',
               },
               body: JSON.stringify({
-                from: 'ココくすり <noreply@cocokusuri.com>',
+                from: 'koreamall24 <noreply@koreamall24.com>',
                 to: user.email,
-                subject: '【ココくすり】お久しぶりです！お得なクーポンをお届けします',
-                html: `<h2>お久しぶりです、${user.nameKanji || 'お客'}様！</h2><p>最近ココくすりをご利用いただいていないようです。</p><p>お客様のために特別なクーポンをご用意しました。</p><div style="background:#f8f9fa;padding:20px;border-radius:8px;margin:20px 0;text-align:center;"><p style="font-size:18px;font-weight:bold;color:#e53e3e;">再訪問限定 10%OFF クーポン</p><p style="font-size:24px;font-weight:bold;color:#2d3748;letter-spacing:4px;">COMEBACK10</p><p style="font-size:12px;color:#718096;">※ 有効期限: 発行日から14日間</p></div><p>新商品も続々入荷中です。ぜひまたお立ち寄りください。</p>`,
+                subject: '【koreamall24】お久しぶりです！お得なクーポンをお届けします',
+                html: `<h2>お久しぶりです、${user.nameKanji || 'お客'}様！</h2><p>最近koreamall24をご利用いただいていないようです。</p><p>お客様のために特別なクーポンをご用意しました。</p><div style="background:#f8f9fa;padding:20px;border-radius:8px;margin:20px 0;text-align:center;"><p style="font-size:18px;font-weight:bold;color:#e53e3e;">再訪問限定 10%OFF クーポン</p><p style="font-size:24px;font-weight:bold;color:#2d3748;letter-spacing:4px;">COMEBACK10</p><p style="font-size:12px;color:#718096;">※ 有効期限: 発行日から14日間</p></div><p>新商品も続々入荷中です。ぜひまたお立ち寄りください。</p>`,
               }),
             });
           }

@@ -1340,7 +1340,7 @@ export const bulkEmailCampaigns = mysqlTable("bulk_email_campaigns", {
   previewText: varchar("preview_text", { length: 200 }),         // 미리보기 텍스트
   // 발신자 정보
   senderName: varchar("sender_name", { length: 100 }).default("ококくすり").notNull(),
-  senderEmail: varchar("sender_email", { length: 200 }).default("noreply@cocokusuri.com").notNull(),
+  senderEmail: varchar("sender_email", { length: 200 }).default("noreply@koreamall24.com").notNull(),
   // 수신자 세그먼트
   targetSegment: mysqlEnum("target_segment", [
     "all",            // 전체 회원

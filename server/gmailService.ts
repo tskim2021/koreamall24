@@ -1,6 +1,6 @@
 /**
  * Gmail API Service
- * Handles OAuth2 authentication and Gmail operations for support@cocokusuri.com
+ * Handles OAuth2 authentication and Gmail operations for support@koreamall24.com
  */
 import { google, gmail_v1 } from "googleapis";
 import { getSiteSetting, upsertSiteSetting } from "./db";
@@ -9,11 +9,11 @@ const GMAIL_CLIENT_ID = process.env.GMAIL_CLIENT_ID ?? "";
 const GMAIL_CLIENT_SECRET = process.env.GMAIL_CLIENT_SECRET ?? "";
 
 // Redirect URI - must match Google Cloud Console settings
-const REDIRECT_URI_PROD = "https://cocokusuri.com/api/gmail/callback";
+const REDIRECT_URI_PROD = "https://koreamall24.com/api/gmail/callback";
 const REDIRECT_URI_DEV = "https://3000-im8g0flej66f750koqh0b-01c41023.sg1.manus.computer/api/gmail/callback";
 
 export function getRedirectUri(origin?: string): string {
-  if (origin && origin.includes("cocokusuri.com")) return REDIRECT_URI_PROD;
+  if (origin && origin.includes("koreamall24.com")) return REDIRECT_URI_PROD;
   if (origin && origin.includes("manus.computer")) {
     return `${origin}/api/gmail/callback`;
   }
@@ -45,7 +45,7 @@ export async function saveTokens(tokens: any): Promise<void> {
   await upsertSiteSetting(
     "GMAIL_OAUTH_TOKENS",
     JSON.stringify(tokens),
-    "Gmail OAuth2 access/refresh tokens for support@cocokusuri.com"
+    "Gmail OAuth2 access/refresh tokens for support@koreamall24.com"
   );
 }
 

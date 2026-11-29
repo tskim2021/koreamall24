@@ -417,8 +417,10 @@ export async function deleteBanner(id: number): Promise<void> {
 
 // ============ Product Image Merge Utility ============
 const PUBLIC_IMAGE_ORIGIN = 'https://koreamall24.com';
-const toPublicImageUrl = (url: string | null | undefined): string | null | undefined =>
-  url && url.startsWith('/') ? `${PUBLIC_IMAGE_ORIGIN}${url}` : url;
+const toPublicImageUrl = (url: string | null | undefined): string | null => {
+  if (!url) return null;
+  return url.startsWith('/') ? `${PUBLIC_IMAGE_ORIGIN}${url}` : url;
+};
 
 /**
  * Merge thumbnail images from product_image_order into product list.
