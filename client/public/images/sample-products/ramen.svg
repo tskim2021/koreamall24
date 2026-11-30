@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+  <title id="title">KOREAMALL24 sample ramen</title>
+  <desc id="desc">A bright sample spicy ramen package</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4d8"/><stop offset="1" stop-color="#ffd2b2"/></linearGradient>
+    <linearGradient id="pack" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f04e36"/><stop offset="1" stop-color="#b6192e"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#9d3921" flood-opacity=".2"/></filter>
+  </defs>
+  <rect width="800" height="800" rx="64" fill="url(#bg)"/>
+  <circle cx="125" cy="145" r="75" fill="#ffdf70" opacity=".75"/><circle cx="690" cy="645" r="115" fill="#ffb37d" opacity=".55"/>
+  <g filter="url(#shadow)">
+    <path d="M190 170h420l-28 460H218z" fill="url(#pack)" stroke="#a9272d" stroke-width="6"/>
+    <path d="M190 170h420l-26 72H194z" fill="#ff6b3d"/>
+    <text x="400" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#fff7db">KOREAMALL24 SELECT</text>
+    <text x="400" y="337" text-anchor="middle" font-family="Arial, sans-serif" font-size="68" font-weight="900" fill="#ffe66d">辛口</text>
+    <text x="400" y="400" text-anchor="middle" font-family="Arial, sans-serif" font-size="46" font-weight="800" fill="#fff">RAMEN</text>
+    <ellipse cx="400" cy="505" rx="145" ry="68" fill="#f8d38b" stroke="#fff1bd" stroke-width="8"/>
+    <path d="M300 500c45-55 66 55 105 0s65 55 105 0" fill="none" stroke="#f3a12c" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="365" cy="490" r="13" fill="#d64c2b"/><circle cx="442" cy="530" r="13" fill="#3d9c54"/>
+    <text x="400" y="590" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#fff4d4">Spicy noodle · 5 packs</text>
+  </g>
+</svg>
